@@ -1,4 +1,4 @@
-const K='rd-ecd7334a',BU=new URL('./',location.href).href;
+const K='rd-f1c38eb9',BU=new URL('./',location.href).href;
 addEventListener('install',e=>e.waitUntil(caches.open(K).then(c=>c.add(new Request(BU,{cache:'reload'}))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(k=>k!=K&&k!='rd-rasm').map(k=>caches.delete(k)))).then(()=>clients.claim())));
 const saqla=async(nom,q)=>{const c=await caches.open(nom),r=await c.match(q);if(r)return r;const y=await fetch(q);if(y.ok)c.put(q,y.clone());return y};
