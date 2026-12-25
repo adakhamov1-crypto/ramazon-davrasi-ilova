@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="uz" data-api="https://ramazondavrasi.fadehost.app" data-v="cb676270">
+<html lang="uz" data-api="https://ramazondavrasi.fadehost.app" data-v="854ff2a1">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-i9dkhyRxRq0DXWaheHzs7fW1YWht5Tn568aOiM9kq5c=' 'sha256-B41gue45pVv6Ho7h4VREyvSy1z1MbVyMeg9NumekW/8=' https://telegram.org; worker-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-i9dkhyRxRq0DXWaheHzs7fW1YWht5Tn568aOiM9kq5c=' 'sha256-cwVAbGQYjppYeGi/TmNOX7yNci9I+IlMVKfc1DEVOBs=' https://telegram.org; worker-src 'self'; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -532,8 +532,6 @@ Diplom|Диплом
 Kanalimga yuborish|Отправить в мой канал
 Chatga yuborish|Отправить в чат
 Chatlarga yuborish|Отправить в чаты
-Story|Сторис
-Post|Пост
 Arafa|Канун
 Ramazon|Рамадан
 Duolar|Дуа
@@ -944,12 +942,12 @@ const load=k=>pim[k]??=(k.startsWith('data:')?rasmi(k):(async()=>{const r=await 
 const harfi=(k,dp)=>Object.values(info(k,dp)).join('')+S.name+BOT+(k=='dip'?(dp?.a||'')+(dp?.b||'')+tx('Mehmon va ','Гость и ')+men():''),shrf=()=>S.l=='kr'?'Philosopher':'"El Messiri"';
 const yozuv=(t,F=shrf())=>Promise.all([[`700 80px ${F}`,t],['700 80px "Golos Text"',t],['500 40px "Golos Text"',t],['700 80px "Aref Ruqaa"','رمضان كريم عيد مبارك']].map(a=>document.fonts.load(...a).catch(()=>0)));
 const katta=(k,dp=S.dp)=>({iftor:'dastur',davra:'dastur',dip:dp?.t=='Oilam'?'dastur':'choy',test:S.tt=='Oilam'?'dastur':'choy',kun:'madrasa',tabrik:IMG[S.im]&&!['still','lon'].includes(S.im)?S.im:'moon'})[k]||'moon',ochiq=th=>th=='tun'?'lonk':'loffs'; // kartadagi katta rasm va yonmagan fonus
-const oldindan=()=>navigator.connection?.saveData||SHRIFT.then(()=>Promise.all([yozuv(harfi(kind(),S.dp)),...['moon',katta(kind()),'lons',ochiq(S.th)].map(load)])).then(()=>{const f=()=>S.step=='app'&&kartaol(kind(),rfm()).catch(()=>0);self.requestIdleCallback?requestIdleCallback(f,{timeout:4e3}):setTimeout(f)}).catch(()=>0);
+const oldindan=()=>navigator.connection?.saveData||SHRIFT.then(()=>Promise.all([yozuv(harfi(kind(),S.dp)),...['moon',katta(kind()),'lons',ochiq(S.th)].map(load)])).then(()=>{const f=()=>S.step=='app'&&kartaol(kind(),'story').catch(()=>0);self.requestIdleCallback?requestIdleCallback(f,{timeout:4e3}):setTimeout(f)}).catch(()=>0);
 const tuval=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const nqx={},naqsh=(th,pat)=>nqx[th]??=(()=>{const t=tuval(191,191);t.getContext('2d').drawImage(pat,0,0,190.5,190.5);
  return[[520,180,0,520,0],[560,0,30,0,560]].map(([R,i0,j0,a,b])=>{const c=tuval(R,R),y=c.getContext('2d'),g=y.createRadialGradient(a,b,R*.45,a,b,R);for(let i=-i0;i<R;i+=190)for(let j=-j0;j<R;j+=190)y.drawImage(t,i,j);
   g.addColorStop(0,'#000');g.addColorStop(1,'#0000');y.globalCompositeOperation='destination-in';y.fillStyle=g;y.fillRect(0,0,R,R);return c})})();
-async function render(k=kind(),th=S.th,fm=S.fm,bo,on=()=>0){const dp=bo||S.dp;await SHRIFT;on(.45);
+async function render(k=kind(),th=S.th,fm='story',bo,on=()=>0){const dp=bo||S.dp;await SHRIFT;on(.45);
  const h=TH[th],W=1080,Hh=fm=='story'?1920:1350,c=tuval(W,Hh),x=c.getContext('2d'),o=info(k,dp),F=shrf(),B='"Golos Text"',big=fm=='story',grid=o.l!=null,fon=grid||k=='dip';
  let ul=.45;const[,moon,lon,loff,pat]=await Promise.all([yozuv(harfi(k,dp),F),load(katta(k,dp)),fon&&load('lons'),fon&&load(ochiq(th)),load('data:image/svg+xml,'+encodeURIComponent(GIR(...h.p)))].map(q=>Promise.resolve(q).then(i=>(on(ul+=.1),i))));
  let g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,h.a);g.addColorStop(1,h.b);x.fillStyle=g;x.fillRect(0,0,W,Hh);
@@ -990,7 +988,7 @@ let tg=null;const vr=v=>!!tg?.isVersionAtLeast?.(v); // tg: Telegram kodi yuklan
 const TILB=UR.get('l'),TAX=/^(uz|kr|ru)$/.test(TILB)?TILB:TU?.language_code=='ru'?'ru':'uz'; // til hali kelmagan bo'lsa: botda tanlangani (TILB, tugma manzilida keladi) yoki taxmin
 const V={},A={};
 const bosh0=()=>({step:'kut',tab:'bugun',l:null,tan:false,reg:null,dist:null,old:null,rem:null,rm:{u:1,o:1,i:1,n:0},name:'',show:true,ref:0,j0:null,
- tq:{d:'2027-02-08',n:0,t:null,c:0,o:{},f:{},h:null},days:{},am:{},a2:{},paid:0,th:'tun',fm:'story',ts:'',tg:'',rl:0,ra:0,rv:0,sub:0,subx:0,bosh:0,
+ tq:{d:'2027-02-08',n:0,t:null,c:0,o:{},f:{},h:null},days:{},am:{},a2:{},paid:0,th:'tun',ts:'',tg:'',rl:0,ra:0,rv:0,sub:0,subx:0,bosh:0,
  cs:[],tst:null,ift:[],kanal:null,kn:'',yengil:0,yor:null,circ:null,kd:null,du:null,sel:null,tb:'r',to:'',txt:'',im:'moon',ks:0,tu:'r',tk:'',rd:rd0(),inv:{d:0,j:''},
  tt:null,q:0,mine:[],tkod:'',dp:null,mh:null,sum:10000,hid:false,wish:'',pay:0,at2:'stat',pop:0});
 const rd0=()=>({s:0,c:[],t:'',h:false});
@@ -1007,8 +1005,8 @@ const XT={imzo:'Ilovani yopib, botdan qaytadan oching.',tez:'Biroz kuting va qay
  telegram:'Telegram javob bermadi. Qaytadan urinib ko‘ring.',tilak_kop:'Bugun uchta tilak yubordingiz, rahmat. Ertaga yana yozsangiz bo‘ladi.',davra_yoq:'Bu davra topilmadi. Yopilgan bo‘lishi mumkin.',davra_kop:'Siz 20 ta davradasiz. Yangisi uchun bittasidan chiqing.',davra_tola:'Bu davra to‘lgan.',
  nom:'Avval nom yozing',test_yoq:'Bu test topilmadi.',ozingiz:'Bu sizniki. Uni yaqinlaringizga yuboring.',iftor_yoq:'Bu taklif topilmadi.',iftor_otdi:'Bu iftor o‘tib ketgan.',rasm:'Rasm tayyor bo‘lmadi. Qaytadan urinib ko‘ring.',yengil:'Bugun rasm saqlash to‘xtab turibdi. Chatga yuborish ishlayapti.',katta:'Fayl juda katta.'};
 const xato=e=>{if(!e?.xato)console.error(e);toast(e?.matn||XT[e?.xato]||XT.server)};
-const HS=['paid','th','fm','ts','tg','rl','ra','rv','sub','subx','bosh'],HM=['days','am','a2'];
-const meyor=h=>({paid:0,th:'tun',fm:'story',ts:'',tg:'',rl:0,ra:0,rv:0,sub:0,subx:0,bosh:0,...h,days:{...h?.days},am:{...h?.am},a2:{...h?.a2}});
+const HS=['paid','th','ts','tg','rl','ra','rv','sub','subx','bosh'],HM=['days','am','a2'];
+const meyor=h=>({paid:0,th:'tun',ts:'',tg:'',rl:0,ra:0,rv:0,sub:0,subx:0,bosh:0,...h,days:{...h?.days},am:{...h?.am},a2:{...h?.a2}});
 let bor=meyor(),PN={},sTm=0,sYol=false,sKut=0,kTm=0; // bor: server biladigani, PN: hali ketmagan profil o'zgarishlari
 const farq=()=>{const d={};for(const k of HS)if(S[k]!==bor[k])d[k]=S[k];
  for(const k of HM){const x={};for(const n of new Set([...Object.keys(S[k]),...Object.keys(bor[k])]))if(S[k][n]!==bor[k][n])x[n]=S[k][n]??null;if(Object.keys(x).length)d[k]=x}return d};
@@ -1186,7 +1184,7 @@ async function kartaol(k,fm,on){const z=rkal(k,fm),e=TR[fm];if(e?.z==z)return e;
 const SIF=.86,fayl=(r,s=SIF)=>{if(r.b)return r.b;const q=atob(r.c.toDataURL('image/jpeg',s).split(',')[1]||''),a=new Uint8Array(q.length);if(!a.length)throw{xato:'rasm'};for(let i=0;i<a.length;i++)a[i]=q.charCodeAt(i);return a.length>15e5&&s>.6?fayl(r,s-.12):r.b=new Blob([a],{type:'image/jpeg'})}; // serverda chegara 1,6 MB
 const faylga=(r,e,ok)=>{clearTimeout(e.kut);e.kut=setTimeout(()=>{if(!e.isConnected)return;const f=async b=>{if(!b||b.size>15e5)return;r.b??=b;const i=new Image();i.id=e.id;i.alt='';i.style.cssText=e.style.cssText;i.src=r.u??=URL.createObjectURL(r.b);try{await i.decode()}catch{return}if(e.isConnected){e.replaceWith(i);ok?.(i)}};r.b?f(r.b):r.c.toBlob(f,'image/jpeg',SIF)},700)};
 const oynaga=r=>{const e=$('oyr'),t=tuval(r.w,r.h);if(!e)return;t.getContext('2d').drawImage(r.c,0,0);t.style.cssText=e.style.cssText;e.replaceWith(t);faylga(r,t)};
-const rfm=()=>['iftor','test'].includes(S.tab)||S.step=='mehmon'?'post':S.fm,oyq=q=>{const k=Math.cos((.06+q*.94)*Math.PI),x=(Math.abs(k)*46).toFixed(1);return `M50 4A46 46 0 0 1 50 96A${x} 46 0 0 ${k>0?0:1} 50 4Z`};
+const rfm=()=>S.tab=='karta'&&S.step=='app'?'story':'post',oyq=q=>{const k=Math.cos((.06+q*.94)*Math.PI),x=(Math.abs(k)*46).toFixed(1);return `M50 4A46 46 0 0 1 50 96A${x} 46 0 0 ${k>0?0:1} 50 4Z`};
 const ykin=()=>`<svg viewBox="-34 -22 168 140" aria-hidden="true"><defs><radialGradient id="yog" cx=".4" cy=".35" r=".8"><stop stop-color="#fff3cf"/><stop offset=".6" stop-color="#f3c768"/><stop offset="1" stop-color="#cf8f2f"/></radialGradient><radialGradient id="yon"><stop offset=".5" stop-color="#ffc45a" stop-opacity=".6"/><stop offset="1" stop-color="#ffc45a" stop-opacity="0"/></radialGradient></defs><circle class="nur" cx="50" cy="50" r="78" fill="url(#yon)"/><circle class="qor" cx="50" cy="50" r="46"/><path id="yuo" fill="url(#yog)" d="${oyq(0)}"/>${[[-20,8,7],[118,-4,8],[128,74,6],[-26,84,6],[12,-12,5]].map(([x,y,r],i)=>`<path class="tw" style="animation-delay:-${i*.7}s" d="M${x} ${y-r}q${r*.2} ${r*.8} ${r} ${r}q${-r*.8} ${r*.2} ${-r} ${r}q${-r*.2} ${-r*.8} ${-r} ${-r}q${r*.8} ${-r*.2} ${r} ${-r}z"/>`).join('')}</svg><b id="yuf" aria-hidden="true">0%</b><span>Rasm tayyorlanmoqda</span>`;
 const rj=(rasm,shakl,h=TH[S.th])=>`<div class="sh"><div class="rj ${shakl}" style="--a:${h.a};--b:${h.b};--i:${h.ink};--n:linear-gradient(${h.num.join()});--gir:url(&quot;data:image/svg+xml,${encodeURIComponent(GIR(...h.p)).replace(/'/g,'%27')}&quot;)">${rasm}<div class="yk" id="yuk" role="status">${ykin()}</div></div></div>`,rpic=()=>rj('<img id="pic" alt="" hidden>',rfm());
 const sanoq=(()=>{let v=0,chek=0,raf=0,kut=0,t1=0;const joy=()=>$('yuk')?.parentNode,
@@ -1209,7 +1207,6 @@ V.karta=()=>{const s=st(),k=kind(),ks=[s.p=='old'?['sanoq','Sanoq']:['natija','N
  return `<div class="pad"><div class="row"><h2>Ulashish</h2><button class="b g" data-a="tab:bugun">Orqaga</button></div><div class="seg">${ks.map(a=>`<button aria-pressed="${k==a[0]}" data-a="kd:${a[0]}">${a[1]}</button>`).join('')}</div>${k=='tabrik'?`<div class="seg tu">${[['a','Arafa'],['r','Ramazon'],['h','Hayit']].map(a=>`<button aria-pressed="${S.tu==a[0]}" data-a="tu:${a[0]}">${a[1]}</button>`).join('')}</div>`:''}${rpic()}${k=='tabrik'?`<div class="arts">${['moon','madrasa','dastur','choy','nogora','sovga','still','lon'].map(k=>[k,k]).map(x=>`<button class="${x[0]=='still'?'cv':''}" aria-label="${x[0]}" aria-pressed="${S.im==x[0]}" data-a="im:${x[0]}"><img src="${IMG[x[1]]}" alt=""></button>`).join('')}</div><label>Kimga<input class="fld" id="c_to" maxlength="30" value="${esc(S.to)}"></label><label>Tabrik matni<textarea class="fld" id="c_txt" rows="3" maxlength="140" placeholder="${esc(tx(...KS[S.ks]))}">${esc(S.txt)}</textarea></label><button class="b g" data-a="ks">Boshqa tayyor matn</button>`:''}
  ${sws()}
  ${stb(k)}<button class="b r" data-a="tsend:${k}">${I('send')}Chatlarga yuborish</button><div class="half"><button class="b" data-a="chan">${I('share')}Kanalga</button><button class="b" data-a="savep">${I('down')}Saqlash</button></div>
- <div class="seg"><button aria-pressed="${S.fm=='story'}" data-a="fm:story">Story</button><button aria-pressed="${S.fm=='post'}" data-a="fm:post">Post</button></div>
  <label>Ismingiz<input class="fld" id="name" maxlength="24" value="${esc(S.name)}"></label>
  <div class="box"><h3>Yangi ranglar</h3><p>Sizning rasmingizdan <b>${S.ref} kishi</b> qo‘shildi. 3 kishida zumrad, 7 kishida anor, 15 kishida marvarid rangi ochiladi.</p><button class="b g" data-a="go:chaq">${I('friends')}Do‘st chaqirish</button></div></div>`};
 const som=x=>x.toLocaleString('ru')+' so‘m';
@@ -1258,15 +1255,15 @@ let tP=null;const testOch=()=>tP=(async()=>{await ismni();const r=await api('tes
 const testKod=async()=>{if(tP)await tP.catch(()=>0);return S.tkod||testOch()};
 const kalit=k=>k=='test'?'t_'+S.tkod:k=='dip'?'mt_'+MEN.kod:k=='tabrik'?'tb_'+MEN.kod:k=='davra'?`d_${(S.cs[S.circ??0]||S.cs[0]).k}_${MEN.kod}`:'r_'+MEN.kod;
 const ishla=async f=>{if(Date.now()-mash<3e4)return;const b=bosildi,t=mash=Date.now();b?.setAttribute('aria-busy','true');try{if(!tg||!ULANDI)await Promise.all([tgKut(),ulanKut()]);return await f()}catch(e){xato(e)}finally{if(mash==t)mash=0;b?.removeAttribute('aria-busy')}}; // ikkinchi bosish hisobga olinmaydi
-const yubor=(k,nima='chat',i)=>ishla(async()=>{
+const yubor=(k,nima='chat',i)=>ishla(async()=>{const fm=rfm(); // qaysi sahifadan bosilsa, o‘sha yerdagi rasm ketadi
  if(k=='tabrik')tprep();await ismni();const p={tur:k,nima};let h=HV+(k=='taklif'&&i!=null?`d_${S.cs[i].k}_${MEN.kod}`:k=='iftor'?'':k=='test'?'t_'+await testKod():kalit(k)),m=k=='taklif'?tx('Ramazonni birga o‘tkazamiz.','Проведём Рамадан вместе.'):caption(k),r={};
  if(k=='iftor'){const x=await api('iftor_och',{d:ifd(),j:S.inv.j.trim()});S.ift=x.ift;p.k=x.k;h+='i_'+x.k;if(S.tab=='iftor')later()}
  if(k=='test')p.k=S.tkod;if(k=='davra'||k=='taklif'&&i!=null)p.k=S.cs[i??S.circ??0].k;
  const oddiy=()=>ochT(`https://t.me/share/url?url=${encodeURIComponent(h)}&text=${encodeURIComponent('\n'+m+(S.kn?'\n\n'+S.kn:''))}`);
  if(!vr('8.0'))return oddiy(); // eski Telegram: rasmsiz, havola bilan
- if(k!='taklif'){p.matn=m;if(!S.yengil){const x=await kartaol(k,'post');r={b:fayl(x)};Object.assign(p,{w:x.w,h:x.h})}}
+ if(k!='taklif'){p.matn=m;if(!S.yengil){const x=await kartaol(k,fm);r={b:fayl(x)};Object.assign(p,{w:x.w,h:x.h})}}
  const x=await api('karta',p,r).catch(e=>{if(e?.xato!='yengil'||!r.b)throw e;S.yengil=1;const{w,h,...q}=p;return api('karta',q,{})});
- if(uzat(x.id,ok=>{x.n&&api('karta_bitdi',{n:x.n}).catch(()=>0);ok&&yuborildi(k)}))return nafas(); // karta_bitdi: rasm serverdan o‘chiriladi, jo‘natilgani Telegramda qoladi
+ if(uzat(x.id,ok=>{x.n&&api('karta_bitdi',{n:x.n}).catch(()=>0);ok&&yuborildi(k)}))return nafas(); // x.n: rasm serverda turibdi (bot yoza olmaydigan odamniki), endi o‘chiriladi. Jo‘natilgani Telegramda qoladi
  oddiy()});
 function yuborildi(k){tebran('ok');if(k=='tabrik'&&occ())S.ts=occ();shut();if(S.kd=='tabrik'&&home())S.kd=null;S.tab=='admin'?0:draw(false);toast('Yuborildi')}
 const nusxa=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const e=document.createElement('textarea');e.value=t;e.style.cssText='position:fixed;opacity:0';document.body.append(e);e.select();let ok=false;try{ok=document.execCommand('copy')}catch{}e.remove();return ok}};
@@ -1276,7 +1273,7 @@ const faylmi=b=>{try{const f=new File([b],'ramazon-davrasi.jpg',{type:'image/jpe
 const ulash=(f,yana)=>{navigator.share({files:[f]}).then(shut,e=>e?.name=='AbortError'||yana())};
 const nafas=()=>new Promise(z=>setTimeout(z,900));let yukT=0; // Telegram oynasi ochilguncha va u ochiq paytda ikkinchi bosish hisobga olinmaydi
 const yukla=(u,cb)=>{if(vr('8.0'))try{yukT=Date.now();tg.downloadFile({url:u.yuk,file_name:'ramazon-davrasi.jpg'},ok=>{yukT=0;ok&&cb?.()});return nafas()}catch{yukT=0}ochS(u.url)};
-async function chanSheet(){const k=kind(),r=await kartaol(k,'post');sheet(`<h2>Kanalda shunday chiqadi</h2><div class="post"><img id="oyr" alt=""><p data-n>${esc(caption(k))}${imzo()}</p></div><button class="b" data-a="korsat" style="margin-top:-6px">${{tabrik:'Men ham tabriklayman',dip:'Men ham test tuzaman',davra:'Davraga qo‘shilish'}[k]||'Men ham qo‘shilaman'}</button><p class="dim">Kanaldagi odam shu tugmani bossa, ilova ochiladi va u sizdan qo‘shilgan hisoblanadi.</p><button class="b r" data-a="tsend:${k}:kanal">Kanalni tanlash</button><button class="b g" data-a="shut">Yopish</button>`);oynaga(r)}
+async function chanSheet(){const k=kind(),r=await kartaol(k,rfm());sheet(`<h2>Kanalda shunday chiqadi</h2><div class="post"><img id="oyr" alt=""><p data-n>${esc(caption(k))}${imzo()}</p></div><button class="b" data-a="korsat" style="margin-top:-6px">${{tabrik:'Men ham tabriklayman',dip:'Men ham test tuzaman',davra:'Davraga qo‘shilish'}[k]||'Men ham qo‘shilaman'}</button><p class="dim">Kanaldagi odam shu tugmani bossa, ilova ochiladi va u sizdan qo‘shilgan hisoblanadi.</p><button class="b r" data-a="tsend:${k}:kanal">Kanalni tanlash</button><button class="b g" data-a="shut">Yopish</button>`);oynaga(r)}
 const savePic=()=>{if(!last||Date.now()-yukT<5e3)return;const{k}=last,b=fayl(last),f=faylmi(b),y=async()=>yukla(await api('karta',{tur:k,nima:'fayl'},{b}),()=>toast('Rasm saqlanyapti'));f&&tg.platform=='ios'?ulash(f,()=>ishla(y)):ishla(y)};
 async function done(kk){const n=st().n,k=kk||(S.kd=null,kind());S.kd=null;const r=await kartaol(k,'post');if(!home()&&S.tab!='kunlar')return;tebran('ok');sheet(`<h2 style="text-align:center">${n}-fonus yondi</h2><div class="sh"><img id="oyr" alt="" style="max-height:42vh"></div>${stb(k)}<button class="b r" data-a="chan">${I('share')}Kanalimga yuborish</button><div class="half"><button class="b" data-a="toshare">Boshqa rasm</button><button class="b g" data-a="shut">Keyinroq</button></div>`);oynaga(r)}
 const kech=()=>{const s=st();return s.p=='oy'&&s.n>1&&!S.bosh&&S.j0>=dayStart(2)&&!bormi(S.days)&&!bormi(S.am)};
@@ -1306,7 +1303,7 @@ Object.assign(A,{shut,tedit(){shut();S.tab='karta';S.kd='tabrik';draw()},tlater(
  mk(n,v){if(v)S.days[n]=v;else delete S.days[n];S.pop=v=='t'?n:0;draw(false);S.pop=0;if(v=='t'&&+n==st().n)done();else tebran()},paid(x){S.paid=Math.max(0,Math.min(30,S.paid+ +x));draw(false);tebran()},
  am(n){n=+n;const was=lit(n);if(S.am[n])delete S.am[n];else S.am[n]=1;S.pop=!was&&lit(n)?n:0;draw(false);S.pop=0;if(S.am[n]&&n==st().n)done('amal');else tebran()},am2(n){n=+n;const k=(S.a2[n]??-1)+1;if(k<AM2.length)S.a2[n]=k;else delete S.a2[n];draw(false)},
  late(k){k=+k;S.bosh=1;for(let i=1;i<st().n;i++)S.days[i]=i<=k?'t':'q';shut();draw(false);toast(k?k+' ta fonus yondi':'Bugundan boshlaysiz')},
- kd(x){S.kd=x;draw(false)},th(x){const h=TH[x];if(h.need>S.ref)return toast(tx(`${h.need} kishi qo‘shilsa ochiladi, hozir ${S.ref} kishi`,`Откроется, когда придут ${h.need}, сейчас ${S.ref}`),1);S.th=x;draw(false)},fm(x){S.fm=x;draw(false)},ks(){const L=KL[S.tu]();S.txt='';S.ks=L[(L.indexOf(S.ks)+1)%L.length];draw(false)},tu(x){S.tu=x;S.ks=KL[x]()[0];S.im=TI[x];draw(false)},im(x){S.im=x;draw(false)},
+ kd(x){S.kd=x;draw(false)},th(x){const h=TH[x];if(h.need>S.ref)return toast(tx(`${h.need} kishi qo‘shilsa ochiladi, hozir ${S.ref} kishi`,`Откроется, когда придут ${h.need}, сейчас ${S.ref}`),1);S.th=x;draw(false)},ks(){const L=KL[S.tu]();S.txt='';S.ks=L[(L.indexOf(S.ks)+1)%L.length];draw(false)},tu(x){S.tu=x;S.ks=KL[x]()[0];S.im=TI[x];draw(false)},im(x){S.im=x;draw(false)},
  rqayta(){paint()},chan(){ishla(chanSheet)},mkcard(){S.tab='karta';S.kd='tabrik';draw()},toshare(){shut();S.tab='karta';S.kd=null;draw()},savep:savePic,
  tsend(k='tabrik',nima='chat'){yubor(k,nima)},inv(){yubor('taklif')},cplink(){copy(HV+'r_'+MEN.kod)},
  story(w,k){ishla(async()=>{const t=w=='tg';if(t&&(!vr('7.8')||!/ios|android/.test(tg.platform)))return toast('Story faqat telefondagi Telegramda ochiladi');if(k=='test')await testKod();

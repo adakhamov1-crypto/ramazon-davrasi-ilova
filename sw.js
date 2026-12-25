@@ -1,7 +1,7 @@
-const K='rd-cb676270',BU=new URL('./',location.href).href;
-const ol=async()=>{const r=await fetch(BU+'?v=cb676270',{cache:'reload'});if(!r.ok||!(await r.clone().text()).includes('data-v="cb676270"'))throw Error('eski sahifa keldi');await(await caches.open(K)).put(BU,r)};
+const K='rd-854ff2a1',BU=new URL('./',location.href).href;
+const ol=async()=>{const r=await fetch(BU+'?v=854ff2a1',{cache:'reload'});if(!r.ok||!(await r.clone().text()).includes('data-v="854ff2a1"'))throw Error('eski sahifa keldi');await(await caches.open(K)).put(BU,r)};
 const tozala=async()=>{let eski=0;for(const k of await caches.keys())if(k!=K&&k!='rd-rasm'){const r=await caches.match(BU,{cacheName:k});if(r&&!(await r.text()).includes('data-v="'))eski=1;await caches.delete(k)}
- await clients.claim();if(eski&&performance.now()<5e3)for(const c of await clients.matchAll({type:'window'})){const u=new URL(c.url);u.searchParams.set('v','cb676270');if(u.hash)c.navigate(u.href).catch(()=>0)}};
+ await clients.claim();if(eski&&performance.now()<5e3)for(const c of await clients.matchAll({type:'window'})){const u=new URL(c.url);u.searchParams.set('v','854ff2a1');if(u.hash)c.navigate(u.href).catch(()=>0)}};
 addEventListener('install',e=>e.waitUntil(ol().then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(tozala()));
 const saqla=async(nom,q)=>{const c=await caches.open(nom),r=await c.match(q);if(r)return r;const y=await fetch(q);if(y.ok)c.put(q,y.clone());return y};
