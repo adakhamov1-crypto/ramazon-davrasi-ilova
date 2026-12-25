@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="uz" data-api="https://ramazondavrasi.fadehost.app">
+<html lang="uz" data-api="https://ramazondavrasi.fadehost.app" data-v="b0807c0f">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-i9dkhyRxRq0DXWaheHzs7fW1YWht5Tn568aOiM9kq5c=' 'sha256-o8P+JV/RLprcMm0VnY+WQv96q1Ag/vFLerz9Eo1UWB8=' https://telegram.org; worker-src 'self'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-i9dkhyRxRq0DXWaheHzs7fW1YWht5Tn568aOiM9kq5c=' 'sha256-ry8p6II20vBoFradRmD/kIcS33NPL+VbaSTaXjRihoM=' https://telegram.org; worker-src 'self'; object-src 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -1333,7 +1333,7 @@ const tkrkut=()=>{seq++;const i=document.querySelector('.rj>.tkr');if(i)i.comple
 document.addEventListener('load',e=>{const i=e.target;if(i.matches?.('.rj>.tkr'))sanoq.tugat().then(()=>i.isConnected&&sanoq.ochil())},true);
 document.addEventListener('error',e=>{const i=e.target;if(i.matches?.('.rj>.tkr'))i.closest('.sh').outerHTML=`<div class="ban rnd">${pic('sovga')}</div>`;else if(i.matches?.('.tkr'))i.remove()},true);
 document.addEventListener('keydown',e=>{if(e.key=='Escape')shut();if(e.key=='Enter'&&e.target.matches?.('input:not([type=checkbox])'))e.target.blur()});
-document.addEventListener('input',e=>{const v=e.target,i=v.id,q=v.value;
+document.addEventListener('input',e=>{yozdi=1;const v=e.target,i=v.id,q=v.value;
  if(i=='name'){S.name=q;if($('pic'))later();tilkor();pf({ism:q.trim()})}else if(i=='c_to'||i=='c_txt'){S[i.slice(2)]=q;later()}else if(i=='if_j'){S.inv.j=q;later()}else if(i=='if_d'){S.inv.d=+q;ifjoy();draw(false)}
  else if(i=='rv_t')S.rd.t=q;else if(i=='rv_h')S.rd.h=v.checked;else if(i=='wish'){S.wish=q;tilkor()}else if(i=='hid'){S.hid=v.checked;tilkor()}
  else if(i=='sumi'){S.sum=+q.replace(/\D/g,'')||0;v.value=S.sum?S.sum.toLocaleString('ru'):'';document.querySelectorAll('[data-a^="sum:"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a=='sum:'+S.sum))}
@@ -1342,7 +1342,11 @@ document.addEventListener('input',e=>{const v=e.target,i=v.id,q=v.value;
 for(const x of['pointerdown','wheel','touchstart','keydown'])$('dev').addEventListener(x,()=>{peeking=0},{passive:true});
 $('view').addEventListener('scroll',hintv,{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){keshla();sinxron()}else{yangila();obuna(true)}});addEventListener('pagehide',()=>{keshla();sinxron()});
-const tick=()=>{const c=$('cd'),k=$('clk'),y=$('yoy');if(y&&now()%6e4<1200)y.innerHTML=arc();if(c)c.textContent=cd(st().next);if(k)k.textContent=hms(now());if(home()&&k0()!=key){draw(false);yangila()}setTimeout(tick,1010-now()%1000)};
+let yangisi=0,yozdi=0;const almash=()=>{if(!yangisi||yozdi||KALIT||UR.get('admin')||!home()||band()||mash||!ULANDI||$('view').scrollTop>9&&!peeking)return;try{if(Date.now()-sessionStorage.rdy<9e5)return;sessionStorage.rdy=Date.now()}catch{return}location.reload()};
+const telefonda=async()=>{const w=navigator.serviceWorker;if(!w)return;const nusxa=w.controller,qara=async()=>{const c=w.controller;if(c?.state!='activated')return c?.addEventListener('statechange',qara);
+  const k=(await caches.keys()).filter(x=>x!='rd-rasm');if(k.length&&!k.includes('rd-'+document.documentElement.dataset.v)){yangisi=1;almash()}};
+ try{if(nusxa){w.addEventListener('controllerchange',qara);qara()}const r=await w.register('sw.js'),q=()=>document.hidden||r.update().catch(()=>0);if(nusxa)q();document.addEventListener('visibilitychange',q)}catch{}};
+const tick=()=>{const c=$('cd'),k=$('clk'),y=$('yoy');if(y&&now()%6e4<1200)y.innerHTML=arc();if(c)c.textContent=cd(st().next);if(k)k.textContent=hms(now());if(home()&&k0()!=key){draw(false);yangila()}almash();setTimeout(tick,1010-now()%1000)};
 new MutationObserver(m=>{if(!S.l||S.l=='uz')return;for(const x of m)for(const n of x.addedNodes)n.nodeType==3?tnode(n):n.nodeType==1&&tree(n)}).observe($('dev'),{childList:true,subtree:true});
 TGK.then(()=>{tg=window.Telegram?.WebApp||null;if(!tg)return;try{tg.ready();tg.expand()}catch{}
  for(const[v,f]of[['6.1',()=>{tg.setHeaderColor('#081532');tg.setBackgroundColor('#081532')}],['7.10',()=>tg.setBottomBarColor('#081532')],['7.7',()=>tg.disableVerticalSwipes()],['6.1',()=>tg.BackButton.onClick(orqaga)]])if(vr(v))try{f()}catch{}
@@ -1354,6 +1358,6 @@ TGK.then(()=>{tg=window.Telegram?.WebApp||null;if(!tg)return;try{tg.ready();tg.e
  const k=keshOl();if(!testmi()&&keshTay(k)){try{keshdan(k);S.step='app';draw()}catch(e){console.error(e);localStorage.removeItem(KESH);PN={};bor=meyor();S=bosh0();S.l=TAX;draw()}}else draw();
  if(S.step=='kut')setTimeout(ertaOch,Math.max(0,1500-performance.now()));
  setTimeout(tick,0);ulan();setTimeout(oldindan,2500)})();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>0);</script>
+telefonda();</script>
 </body>
 </html>
